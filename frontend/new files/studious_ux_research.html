@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studious — UI/UX Research & Design Direction</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital,wght@0,400;1,400&family=Geist+Mono:wght@300;400;500&family=Geist:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg: #060709;
+  --s1: #0B0E13;
+  --s2: #10151C;
+  --s3: #161D28;
+  --s4: #1D2635;
+  --b1: #1E2D40;
+  --b2: #263548;
+  --b3: #304058;
+  --t1: #EAF0FA;
+  --t2: #8FA3BE;
+  --t3: #4A627E;
+  --t4: #253348;
+  --blue: #4F7EF7;
+  --blue2: #7BA4FF;
+  --indigo: #7C65F5;
+  --green: #27C990;
+  --amber: #F0A030;
+  --rose: #F06070;
+  --teal: #1AC8DB;
+  --bd: rgba(255,255,255,0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--t1);
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 56px;
+  background: rgba(6,7,9,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--b1);
+}
+.nav-brand { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; color: var(--t1); }
+.nav-links { display: flex; gap: 4px; }
+.nav-link {
+  padding: 5px 12px; border-radius: 5px; font-size: 12px;
+  color: var(--t3); cursor: pointer; transition: all 0.12s; text-decoration: none;
+}
+.nav-link:hover { background: var(--s2); color: var(--t2); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 80px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 20%, rgba(79,126,247,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(124,101,245,0.05) 0%, transparent 50%),
+    var(--bg);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--b1) 1px, transparent 1px),
+    linear-gradient(90deg, var(--b1) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 30%, transparent 80%);
+  opacity: 0.3;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
+  color: var(--blue2); letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+.hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--blue); }
+.hero-h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 9vw, 110px);
+  line-height: 0.92;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+.hero-h1 .accent { color: var(--blue); }
+.hero-h1 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--t2);
+}
+.hero-sub {
+  max-width: 480px;
+  font-size: 15px; color: var(--t2); line-height: 1.85;
+  margin-bottom: 40px;
+}
+.hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.hpill {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  padding: 5px 14px; border-radius: 20px; letter-spacing: 0.5px;
+  border: 1px solid var(--b2); color: var(--t3);
+  transition: all 0.2s;
+}
+.hpill:hover { border-color: var(--b3); color: var(--t2); }
+
+/* ── SECTIONS ── */
+.sec {
+  padding: 100px 80px;
+  border-top: 1px solid var(--b1);
+  position: relative;
+}
+.sec-label {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--t4);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-label::before { content: ''; width: 20px; height: 1px; background: var(--b3); }
+.sec-h2 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 52px;
+  letter-spacing: 1px; line-height: 1.0;
+  margin-bottom: 12px;
+}
+.sec-h2 .blue { color: var(--blue); }
+.sec-h2 .serif { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--t2); font-size: 0.85em; }
+.sec-desc { color: var(--t2); max-width: 540px; font-size: 14px; margin-bottom: 56px; line-height: 1.8; }
+
+/* ── STYLE RESEARCH CARDS ── */
+.style-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; background: var(--b1);
+  border: 1px solid var(--b1); border-radius: 12px; overflow: hidden;
+  margin-bottom: 4px;
+}
+.style-card {
+  background: var(--s1); padding: 28px;
+  position: relative; overflow: hidden;
+  transition: background 0.2s;
+  cursor: default;
+}
+.style-card:hover { background: var(--s2); }
+.sc-preview {
+  height: 120px; border-radius: 8px;
+  margin-bottom: 20px; overflow: hidden;
+  position: relative;
+  border: 1px solid var(--b1);
+}
+.sc-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.sc-apps { font-size: 11px; color: var(--t4); margin-bottom: 12px; font-family: 'Geist Mono', monospace; }
+.sc-desc { font-size: 12px; color: var(--t2); line-height: 1.7; margin-bottom: 14px; }
+.sc-verdict {
+  font-size: 11px; padding: 6px 12px; border-radius: 5px;
+  font-family: 'Geist Mono', monospace;
+}
+.sc-verdict.yes { background: rgba(39,201,144,0.1); color: var(--green); border: 1px solid rgba(39,201,144,0.2); }
+.sc-verdict.no { background: rgba(240,96,112,0.08); color: var(--rose); border: 1px solid rgba(240,96,112,0.15); }
+.sc-verdict.partial { background: rgba(240,160,48,0.08); color: var(--amber); border: 1px solid rgba(240,160,48,0.15); }
+
+/* Style preview fills */
+.prev-glassmorphic {
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  backdrop-filter: blur(10px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 14px;
+}
+.prev-glassmorphic .g-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px; padding: 8px 10px;
+  font-size: 9px; color: rgba(255,255,255,0.6);
+  backdrop-filter: blur(4px);
+  margin-bottom: 6px;
+}
+.prev-neubrutalism {
+  background: #E8E0D0; padding: 14px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.prev-neubrutalism .nb-card {
+  background: #fff; border: 2px solid #000;
+  box-shadow: 3px 3px 0 #000; border-radius: 2px;
+  padding: 6px 10px; font-size: 9px; color: #000; font-weight: 700;
+}
+.prev-neubrutalism .nb-accent { background: #FFE500; }
+.prev-editorial {
+  background: #F5F0E8; padding: 14px;
+  font-family: 'Instrument Serif', serif;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.prev-editorial .e-title { font-size: 18px; color: #1a1a1a; line-height: 1; }
+.prev-editorial .e-rule { height: 2px; background: #1a1a1a; width: 100%; }
+.prev-editorial .e-body { font-size: 8px; color: #555; line-height: 1.5; }
+.prev-bento {
+  background: #0A0C10; padding: 10px;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 6px;
+}
+.prev-bento .b1 { background: var(--s3); border: 1px solid var(--b1); border-radius: 5px; padding: 8px; grid-column: span 2; }
+.prev-bento .b2 { background: var(--s3); border: 1px solid var(--b1); border-radius: 5px; padding: 8px; }
+.prev-bento .b3 { background: rgba(79,126,247,0.15); border: 1px solid rgba(79,126,247,0.3); border-radius: 5px; padding: 8px; }
+.prev-bento span { font-size: 8px; color: var(--t3); display: block; }
+.prev-minimal {
+  background: #fff; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.prev-minimal .m-bar { height: 1px; background: #ddd; }
+.prev-minimal .m-title { font-size: 14px; font-weight: 600; color: #111; }
+.prev-minimal .m-item { font-size: 9px; color: #666; display: flex; align-items: center; gap: 6px; }
+.prev-minimal .m-dot { width: 5px; height: 5px; border-radius: 50%; background: #111; flex-shrink: 0; }
+.prev-layered {
+  background: #08090C; padding: 0; overflow: hidden;
+}
+.prev-layered .l-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 30%, rgba(79,126,247,0.15), transparent 60%); }
+.prev-layered .l-content { position: relative; z-index: 1; padding: 12px; }
+.prev-layered .l-surface { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 8px; margin-bottom: 6px; }
+.prev-layered span { font-size: 8px; color: rgba(255,255,255,0.4); display: block; }
+.prev-layered .l-accent { font-size: 11px; font-weight: 600; color: var(--blue2); }
+
+/* ── WINNER REVEAL ── */
+.winner-box {
+  border: 1px solid rgba(79,126,247,0.3);
+  border-radius: 12px;
+  background: rgba(79,126,247,0.04);
+  padding: 40px;
+  position: relative; overflow: hidden;
+}
+.winner-box::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+}
+.winner-title {
+  font-family: 'Bebas Neue', sans-serif; font-size: 36px;
+  letter-spacing: 1px; margin-bottom: 8px;
+  color: var(--t1);
+}
+.winner-sub { color: var(--blue2); font-size: 12px; font-family: 'Geist Mono', monospace; margin-bottom: 24px; }
+.winner-desc { color: var(--t2); font-size: 14px; line-height: 1.85; max-width: 640px; }
+
+/* ── LAYER SYSTEM ── */
+.layer-stack {
+  display: flex; flex-direction: column; gap: 3px;
+  max-width: 820px;
+}
+.layer-row {
+  display: grid; grid-template-columns: 200px 1fr 180px;
+  gap: 20px; align-items: stretch;
+}
+.layer-label-col {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 20px 20px 20px 0;
+  border-right: 1px solid var(--b1);
+}
+.layer-num {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  color: var(--t4); margin-bottom: 4px; letter-spacing: 1px;
+}
+.layer-name {
+  font-family: 'Bebas Neue', sans-serif; font-size: 22px;
+  letter-spacing: 0.5px; line-height: 1;
+}
+.layer-body { padding: 20px 0; }
+.layer-desc { font-size: 12px; color: var(--t2); line-height: 1.75; margin-bottom: 10px; }
+.layer-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ltag {
+  font-family: 'Geist Mono', monospace; font-size: 10px;
+  padding: 3px 8px; border-radius: 4px;
+  background: var(--s2); border: 1px solid var(--b1); color: var(--t3);
+}
+.layer-visual {
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--b1); min-height: 80px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 12px;
+}
+.lv-chrome {
+  background: linear-gradient(135deg, var(--s2), var(--s3));
+}
+.lv-content {
+  background: var(--s1);
+}
+.lv-surface {
+  background: var(--s2);
+}
+.lv-ai {
+  background: linear-gradient(135deg, rgba(79,126,247,0.12), rgba(124,101,245,0.08));
+  border-color: rgba(79,126,247,0.2) !important;
+}
+.lv-overlay {
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+}
+.lv-ambient {
+  background: radial-gradient(ellipse at 50% 50%, rgba(79,126,247,0.1), var(--bg));
+}
+.lv-label { font-size: 9px; color: var(--t4); font-family: 'Geist Mono', monospace; }
+.lv-value { font-size: 13px; font-weight: 600; color: var(--t1); }
+
+/* ── TYPOGRAPHY SYSTEM ── */
+.type-showcase {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: 12px; overflow: hidden;
+}
+.type-row {
+  display: grid; grid-template-columns: 200px 1fr;
+  border-bottom: 1px solid var(--b1);
+}
+.type-row:last-child { border-bottom: none; }
+.type-meta {
+  padding: 24px 20px;
+  border-right: 1px solid var(--b1);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.type-role { font-size: 10px; color: var(--t4); font-family: 'Geist Mono', monospace; letter-spacing: 1px; text-transform: uppercase; }
+.type-spec { font-size: 11px; color: var(--t3); font-family: 'Geist Mono', monospace; margin-top: 2px; }
+.type-preview { padding: 24px 28px; display: flex; align-items: center; }
+
+/* ── COLOR SYSTEM ── */
+.color-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+}
+.color-card {
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--b1);
+}
+.color-swatch { height: 80px; position: relative; }
+.color-swatch-inner { position: absolute; inset: 0; border-radius: 0; }
+.color-info { background: var(--s1); padding: 12px; }
+.color-name { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.color-hex { font-size: 10px; color: var(--t3); font-family: 'Geist Mono', monospace; }
+.color-use { font-size: 10px; color: var(--t4); margin-top: 4px; }
+
+/* ── MOTION SYSTEM ── */
+.motion-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.motion-card {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: 10px; padding: 24px;
+}
+.motion-demo {
+  height: 60px; border-radius: 6px; background: var(--s2);
+  margin-bottom: 16px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--b1); position: relative; overflow: hidden;
+}
+.motion-bar {
+  height: 3px; background: var(--blue); border-radius: 2px;
+  animation: motionSlide 2s ease-in-out infinite;
+}
+@keyframes motionSlide { 0%,100%{width:20%;opacity:0.4} 50%{width:75%;opacity:1} }
+.motion-pulse {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--green);
+  animation: motionPulse 1.5s ease-in-out infinite;
+}
+@keyframes motionPulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.8);opacity:0.4} }
+.motion-fade {
+  width: 60px; height: 8px; background: var(--indigo); border-radius: 4px;
+  animation: motionFade 2s ease infinite;
+}
+@keyframes motionFade { 0%,100%{opacity:1;transform:translateY(0)} 50%{opacity:0.2;transform:translateY(-4px)} }
+.motion-shift {
+  width: 40px; height: 40px; border-radius: 6px;
+  background: linear-gradient(135deg, rgba(79,126,247,0.4), rgba(124,101,245,0.4));
+  border: 1px solid rgba(79,126,247,0.3);
+  animation: motionShift 3s ease-in-out infinite;
+}
+@keyframes motionShift {
+  0%,100%{filter:hue-rotate(0deg) brightness(1)}
+  50%{filter:hue-rotate(30deg) brightness(1.2)}
+}
+.motion-name {
+  font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.5px; margin-bottom: 4px;
+}
+.motion-rule { font-size: 11px; color: var(--t2); line-height: 1.7; }
+.motion-spec { font-size: 10px; color: var(--t4); font-family: 'Geist Mono', monospace; margin-top: 6px; }
+
+/* ── COMPONENT SAMPLES ── */
+.component-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.comp-card {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: 10px; padding: 20px;
+}
+.comp-title { font-size: 11px; color: var(--t4); font-family: 'Geist Mono', monospace; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+
+/* Actual component samples */
+.sample-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.sbtn {
+  padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 500;
+  cursor: pointer; border: none; transition: all 0.15s;
+}
+.sbtn-primary { background: var(--blue); color: #fff; }
+.sbtn-primary:hover { background: var(--blue2); }
+.sbtn-ghost { background: transparent; color: var(--t2); border: 1px solid var(--b2); }
+.sbtn-ghost:hover { background: var(--s3); color: var(--t1); }
+.sbtn-danger { background: rgba(240,96,112,0.15); color: var(--rose); border: 1px solid rgba(240,96,112,0.2); }
+
+.sample-input {
+  width: 100%; background: var(--s2); border: 1px solid var(--b1);
+  color: var(--t1); padding: 9px 12px; border-radius: 6px; font-size: 12px;
+  outline: none; font-family: 'Geist', sans-serif; transition: border 0.15s;
+  margin-bottom: 8px;
+}
+.sample-input:focus { border-color: var(--blue); }
+.sample-input::placeholder { color: var(--t4); }
+
+.sample-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; padding: 3px 8px; border-radius: 20px; margin: 3px; font-family: 'Geist Mono', monospace; }
+.sb-blue { background: rgba(79,126,247,0.12); color: var(--blue2); border: 1px solid rgba(79,126,247,0.2); }
+.sb-green { background: rgba(39,201,144,0.1); color: var(--green); border: 1px solid rgba(39,201,144,0.2); }
+.sb-amber { background: rgba(240,160,48,0.1); color: var(--amber); border: 1px solid rgba(240,160,48,0.2); }
+.sb-rose { background: rgba(240,96,112,0.1); color: var(--rose); border: 1px solid rgba(240,96,112,0.2); }
+
+.sample-card {
+  background: var(--s2); border: 1px solid var(--b1);
+  border-radius: 8px; padding: 14px;
+  margin-bottom: 8px;
+}
+.sc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.sc-t { font-size: 12px; font-weight: 500; color: var(--t1); }
+.sc-b { display: inline-block; font-size: 9px; padding: 2px 6px; border-radius: 3px; background: rgba(240,160,48,0.12); color: var(--amber); font-family: 'Geist Mono', monospace; }
+.sc-d { font-size: 11px; color: var(--t3); }
+
+/* ── STITCH BRIEF ── */
+.brief-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.brief-card {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: 10px; padding: 24px;
+}
+.brief-module { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.5px; margin-bottom: 4px; }
+.brief-tag { font-size: 10px; color: var(--t4); font-family: 'Geist Mono', monospace; letter-spacing: 1px; margin-bottom: 14px; }
+.brief-prompt {
+  background: var(--s2); border: 1px solid var(--b2);
+  border-radius: 6px; padding: 14px;
+  font-size: 11.5px; color: var(--t2); line-height: 1.8;
+  font-family: 'Geist Mono', monospace;
+  white-space: pre-wrap;
+}
+.brief-prompt .kw { color: var(--blue2); }
+.brief-prompt .val { color: var(--green); }
+
+/* ── CALLOUT ── */
+.callout {
+  padding: 18px 22px; border-radius: 8px; margin: 24px 0;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.callout.blue { background: rgba(79,126,247,0.06); border: 1px solid rgba(79,126,247,0.18); }
+.callout.green { background: rgba(39,201,144,0.06); border: 1px solid rgba(39,201,144,0.18); }
+.callout.amber { background: rgba(240,160,48,0.06); border: 1px solid rgba(240,160,48,0.18); }
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.callout-body { font-size: 12.5px; color: var(--t2); line-height: 1.75; }
+.callout-body strong { color: var(--t1); }
+
+/* ── TABLE ── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tbl th { text-align: left; padding: 10px 14px; background: var(--s2); border: 1px solid var(--b1); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--t4); font-weight: 500; }
+.tbl td { padding: 11px 14px; border: 1px solid var(--b1); color: var(--t2); vertical-align: top; }
+.tbl td:first-child { color: var(--t1); font-weight: 500; }
+.tbl tr:hover td { background: rgba(255,255,255,0.01); }
+
+hr { border: none; border-top: 1px solid var(--b1); margin: 32px 0; }
+h3 { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.5px; margin: 32px 0 16px; color: var(--t1); }
+p { color: var(--t2); line-height: 1.8; margin-bottom: 12px; font-size: 13px; }
+ul { color: var(--t2); padding-left: 18px; margin-bottom: 12px; }
+li { margin-bottom: 5px; font-size: 12px; line-height: 1.7; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--b2); border-radius: 2px; }
+
+@media (max-width: 900px) {
+  .hero { padding: 100px 28px 60px; }
+  .sec { padding: 60px 28px; }
+  .hero-h1 { font-size: 52px; }
+  .style-grid { grid-template-columns: 1fr; }
+  .component-grid { grid-template-columns: 1fr; }
+  .brief-grid { grid-template-columns: 1fr; }
+  .color-grid { grid-template-columns: repeat(3, 1fr); }
+  .layer-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">STUDIOUS</div>
+  <div class="nav-links">
+    <a href="#research" class="nav-link">Research</a>
+    <a href="#direction" class="nav-link">Direction</a>
+    <a href="#layers" class="nav-link">Layers</a>
+    <a href="#system" class="nav-link">System</a>
+    <a href="#stitch" class="nav-link">Stitch Brief</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" style="padding-top: 56px;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">UI/UX Research & Design Direction</div>
+    <h1 class="hero-h1">
+      THE VISUAL<br>
+      <span class="accent">LANGUAGE</span><br>
+      <span class="serif">of Studious</span>
+    </h1>
+    <p class="hero-sub">A complete UI/UX research document. Six design paradigms evaluated, one direction chosen, five visual layers defined, and a full Stitch brief for every screen.</p>
+    <div class="hero-pills">
+      <span class="hpill">6 Styles Researched</span>
+      <span class="hpill">1 Chosen Direction</span>
+      <span class="hpill">5 Visual Layers</span>
+      <span class="hpill">Typography System</span>
+      <span class="hpill">Color Architecture</span>
+      <span class="hpill">Motion Principles</span>
+      <span class="hpill">Stitch Prompts</span>
+    </div>
+  </div>
+</div>
+
+<!-- RESEARCH -->
+<div class="sec" id="research">
+  <div class="sec-label">01 — Design Research</div>
+  <h2 class="sec-h2">SIX STYLES.<br><span class="serif">one winner.</span></h2>
+  <p class="sec-desc">Every major UI paradigm evaluated against Studious's requirements: multi-mode personality, data density, AI prominence, and that custom-built feel that makes users forget it was generated.</p>
+
+  <div class="style-grid">
+
+    <!-- GLASSMORPHIC -->
+    <div class="style-card">
+      <div class="sc-preview">
+        <div class="prev-glassmorphic" style="height:100%">
+          <div class="g-card">◆ Today's Focus — 3 tasks</div>
+          <div class="g-card" style="background:rgba(79,126,247,0.15);border-color:rgba(79,126,247,0.25)">Goal: 72% complete</div>
+          <div class="g-card">◇ Focus Mode — 25:00</div>
+        </div>
+      </div>
+      <div class="sc-name">Glassmorphism</div>
+      <div class="sc-apps">Used by: macOS 12+, iOS Control Center, Raycast</div>
+      <div class="sc-desc">Frosted glass surfaces with blur, transparency, and soft borders. Beautiful at a glance but becomes visually noisy at high information density. Works for overlays, not for data-heavy workspaces.</div>
+      <div class="sc-verdict partial">⚠ Partial fit — good for modals & overlays only</div>
+    </div>
+
+    <!-- NEUBRUTALISM -->
+    <div class="style-card">
+      <div class="sc-preview">
+        <div class="prev-neubrutalism" style="height:100%">
+          <div class="nb-card">TASK: Review Q3 Report</div>
+          <div class="nb-card nb-accent">⚡ HIGH PRIORITY</div>
+          <div class="nb-card">Goal: Launch v2</div>
+        </div>
+      </div>
+      <div class="sc-name">Neubrutalism</div>
+      <div class="sc-apps">Used by: Figma Community, Linear (early), some Notion templates</div>
+      <div class="sc-desc">Raw, intentionally heavy borders, flat shadows, high-contrast fills. Extremely memorable but fights the professional tone of a CEO tool. The visual loudness competes with content.</div>
+      <div class="sc-verdict no">✗ Wrong tone — too aggressive for daily life OS</div>
+    </div>
+
+    <!-- EDITORIAL -->
+    <div class="style-card">
+      <div class="sc-preview">
+        <div class="prev-editorial" style="height:100%">
+          <div class="e-title">Wednesday, October 24</div>
+          <div class="e-rule"></div>
+          <div class="e-body">Three meetings. One deadline. A Q3 report that still isn't finished. The kind of morning where everything is a priority and therefore nothing is.</div>
+        </div>
+      </div>
+      <div class="sc-name">Editorial / Magazine</div>
+      <div class="sc-apps">Used by: Readwise, Matter, Substack</div>
+      <div class="sc-desc">Serif type, generous white space, editorial grid, high typographic contrast. Deeply beautiful for reading-heavy apps. But productivity tools need density and interactivity — this struggles there.</div>
+      <div class="sc-verdict partial">⚠ Partial fit — perfect for Diary & Notes modules</div>
+    </div>
+
+    <!-- BENTO -->
+    <div class="style-card">
+      <div class="sc-preview" style="position:relative">
+        <div class="prev-bento" style="height:100%">
+          <div class="b1"><span>TODAY'S COMMAND CENTER</span></div>
+          <div class="b2"><span>TASKS · 5 active</span></div>
+          <div class="b3"><span style="color:var(--blue2)">AI · ready</span></div>
+        </div>
+      </div>
+      <div class="sc-name">Bento Grid</div>
+      <div class="sc-apps">Used by: Apple WWDC keynotes, Linear, Vercel marketing</div>
+      <div class="sc-desc">Information organized in asymmetric grid tiles of varying sizes. Each "bento" is a self-contained unit. Works excellently for dashboards. Very modern, very 2024–2026. The grid creates visual hierarchy naturally.</div>
+      <div class="sc-verdict yes">✓ Strong fit — ideal for Dashboard module</div>
+    </div>
+
+    <!-- MINIMAL -->
+    <div class="style-card">
+      <div class="sc-preview">
+        <div class="prev-minimal" style="height:100%">
+          <div class="m-title">Today</div>
+          <div class="m-bar"></div>
+          <div class="m-item"><div class="m-dot"></div>Review Q3 analytics</div>
+          <div class="m-item"><div class="m-dot" style="background:#ddd"></div>Email design assets</div>
+          <div class="m-item"><div class="m-dot" style="background:#ddd"></div>Prepare slide deck</div>
+        </div>
+      </div>
+      <div class="sc-name">Radical Minimalism</div>
+      <div class="sc-apps">Used by: Things 3, Tot, Cron, Bear</div>
+      <div class="sc-desc">Near-zero chrome. Typography as the primary design element. Breathing room over density. This is the undisputed best for focus and calm — but lacks personality, and personality is the whole point of Studious.</div>
+      <div class="sc-verdict partial">⚠ Partial fit — excellent for Focus Mode specifically</div>
+    </div>
+
+    <!-- LAYERED DEPTH ← THE WINNER -->
+    <div class="style-card" style="border: 1px solid rgba(79,126,247,0.35); background: rgba(79,126,247,0.04);">
+      <div class="sc-preview" style="position:relative; border-color: rgba(79,126,247,0.2);">
+        <div class="prev-layered" style="height:100%; position:relative">
+          <div class="l-bg"></div>
+          <div class="l-content">
+            <div class="l-surface"><span class="l-accent">72</span><span>READINESS TODAY</span></div>
+            <div class="l-surface"><span>NEXT · Client Call 2pm</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sc-name" style="color: var(--blue2)">★ Layered Depth Dark</div>
+      <div class="sc-apps">Used by: Vercel, Arc Browser, Raycast, Linear, Anthropic Console</div>
+      <div class="sc-desc">Deep dark backgrounds with distinct surface layers. Subtle radial glows. Precise type hierarchy. Enough density to be powerful, enough restraint to be elegant. The premium dark tool aesthetic.</div>
+      <div class="sc-verdict yes" style="background:rgba(79,126,247,0.1);color:var(--blue2);border-color:rgba(79,126,247,0.3)">★ CHOSEN — perfect alignment with every Studious layer</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DIRECTION -->
+<div class="sec" id="direction">
+  <div class="sec-label">02 — Chosen Direction</div>
+  <h2 class="sec-h2">LAYERED DEPTH.<br><span class="serif">The architecture of trust.</span></h2>
+  <p class="sec-desc">Here's why this wins and exactly what it means for Studious.</p>
+
+  <div class="winner-box">
+    <div class="winner-title">Precision Dark — Layered Depth System</div>
+    <div class="winner-sub">Arc Browser · Raycast · Linear · Vercel Dashboard · Anthropic Console</div>
+    <div class="winner-desc">
+      The apps that feel like they were built by people who care — Arc, Raycast, Linear — all share the same visual DNA: a deep dark background that feels like the depth of a cockpit, surfaces that rise from it with precise contrast ratios, subtle ambient glow that makes the important thing feel important, and typography that never shouts but always communicates. This is the aesthetic of tools that take the work seriously. It's not a design trend — it's a functional philosophy. Dark because focus. Layered because hierarchy. Precise because intelligence. This matches Studious on every dimension: the CEO mode needs authority, the AI chat needs warmth, the diary needs intimacy, and the analytics need clarity. All of these live naturally inside this system — each module adjusts its depth and warmth while staying inside the same visual logic.
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top: 32px;">
+    <span class="callout-icon">🎯</span>
+    <div class="callout-body">
+      <strong>The single unforgettable thing:</strong> The color temperature shifts across the day — work hours are cool-blue and crisp, evening is warm-amber and relaxed. The same design system, reading completely differently at 10am vs 9pm. No other productivity app does this. It's the thing your UX presentation can pivot on.
+    </div>
+  </div>
+</div>
+
+<!-- LAYERS -->
+<div class="sec" id="layers">
+  <div class="sec-label">03 — Visual Layer System</div>
+  <h2 class="sec-h2">FIVE LAYERS.<br><span class="serif">Everything has its depth.</span></h2>
+  <p class="sec-desc">Every UI element in Studious lives on one of five distinct depth layers. This creates visual hierarchy without decoration — the eye naturally understands priority by depth alone.</p>
+
+  <div class="layer-stack">
+
+    <div class="layer-row">
+      <div class="layer-label-col">
+        <div class="layer-num">LAYER 01</div>
+        <div class="layer-name" style="color:var(--t4)">AMBIENT</div>
+      </div>
+      <div class="layer-body">
+        <div class="layer-desc">The atmospheric foundation. Pure background. Never carries content — creates the mood. In Work phase: near-black with a cold blue tint. In Evening phase: near-black with a warm amber tint. The day-phase color transitions happen <em>here</em>, at the very bottom, and radiate upward.</div>
+        <div class="layer-tags">
+          <span class="ltag">#060709 (work)</span>
+          <span class="ltag">#090706 (evening)</span>
+          <span class="ltag">radial glow center</span>
+          <span class="ltag">grid texture @ 8% opacity</span>
+          <span class="ltag">no content here</span>
+        </div>
+      </div>
+      <div class="layer-visual lv-ambient">
+        <div class="lv-label">AMBIENT LAYER</div>
+        <div class="lv-label" style="text-align:right">bg only</div>
+      </div>
+    </div>
+
+    <div class="layer-row">
+      <div class="layer-label-col">
+        <div class="layer-num">LAYER 02</div>
+        <div class="layer-name" style="color:var(--t3)">CHROME</div>
+      </div>
+      <div class="layer-body">
+        <div class="layer-desc">Sidebar, top navigation, persistent structural elements. Slightly elevated from ambient (+5% lightness). Never changes with day phase — it's the structural skeleton. Houses the global navigation, user profile, workspace switcher, and notification bell. Fixed position, always present.</div>
+        <div class="layer-tags">
+          <span class="ltag">Sidebar nav</span>
+          <span class="ltag">Top bar</span>
+          <span class="ltag">Bottom mobile bar</span>
+          <span class="ltag">#0B0E13 background</span>
+          <span class="ltag">1px border right/bottom</span>
+        </div>
+      </div>
+      <div class="layer-visual lv-chrome">
+        <div class="lv-label">CHROME</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="height:6px;width:70%;background:var(--b2);border-radius:2px"></div>
+          <div style="height:6px;width:50%;background:var(--b1);border-radius:2px"></div>
+          <div style="height:6px;width:60%;background:var(--b1);border-radius:2px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer-row">
+      <div class="layer-label-col">
+        <div class="layer-num">LAYER 03</div>
+        <div class="layer-name" style="color:var(--t2)">CONTENT</div>
+      </div>
+      <div class="layer-body">
+        <div class="layer-desc">The main content area — task lists, calendar grid, diary editor, finance table. All actual data lives here. This layer is the most day-phase sensitive: cool typography in work hours, slightly warmer text weight in evenings. Background is one step above chrome. Cards and list items are one step above this.</div>
+        <div class="layer-tags">
+          <span class="ltag">Task lists</span>
+          <span class="ltag">Calendar grid</span>
+          <span class="ltag">Analytics charts</span>
+          <span class="ltag">Diary editor</span>
+          <span class="ltag">#10151C base</span>
+          <span class="ltag">Cards at #161D28</span>
+        </div>
+      </div>
+      <div class="layer-visual lv-content">
+        <div class="lv-label">CONTENT LAYER</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="background:var(--s3);border:1px solid var(--b1);border-radius:4px;padding:5px 8px;font-size:9px;color:var(--t2)">Task · Review Q3 Report</div>
+          <div style="background:var(--s3);border:1px solid var(--b1);border-radius:4px;padding:5px 8px;font-size:9px;color:var(--t3)">Task · Update Readme</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer-row">
+      <div class="layer-label-col">
+        <div class="layer-num">LAYER 04</div>
+        <div class="layer-name" style="color:var(--blue2)">AI SURFACE</div>
+      </div>
+      <div class="layer-body">
+        <div class="layer-desc">The AI Manager's exclusive visual territory. Tinted blue-indigo to separate it psychologically from everything else — this is where intelligence lives. The AI chat sidebar, inline AI suggestions, the co-pilot sidebar. Has its own micro-glow. In companion mode (evening), the tint warms from blue-indigo to a soft amber-indigo. This layer should feel slightly alive — subtle animation, breathing glow.</div>
+        <div class="layer-tags">
+          <span class="ltag">AI chat panel</span>
+          <span class="ltag">Inline suggestions</span>
+          <span class="ltag">Co-pilot sidebar</span>
+          <span class="ltag">rgba(79,126,247,0.08) tint</span>
+          <span class="ltag">blue glow border</span>
+          <span class="ltag">breathing animation</span>
+        </div>
+      </div>
+      <div class="layer-visual lv-ai">
+        <div class="lv-label" style="color:var(--blue2)">AI SURFACE</div>
+        <div style="background:rgba(79,126,247,0.15);border:1px solid rgba(79,126,247,0.25);border-radius:4px;padding:6px 8px;font-size:9px;color:var(--blue2)">
+          ◆ Your focus is 40% higher on gym days.
+        </div>
+      </div>
+    </div>
+
+    <div class="layer-row">
+      <div class="layer-label-col">
+        <div class="layer-num">LAYER 05</div>
+        <div class="layer-name" style="color:var(--t1)">OVERLAY</div>
+      </div>
+      <div class="layer-body">
+        <div class="layer-desc">Modals, command palette, tooltips, right-click menus, celebration moments. These float above everything. True blur backdrop (backdrop-filter: blur) to feel like a physical plane above the interface. This is where the glassmorphism from style research gets used — in overlays only, never as the primary surface. Command palette gets a special treatment: full-screen dimming with a centered floating card.</div>
+        <div class="layer-tags">
+          <span class="ltag">Modals</span>
+          <span class="ltag">Command palette</span>
+          <span class="ltag">Tooltips</span>
+          <span class="ltag">Focus mode overlay</span>
+          <span class="ltag">backdrop-filter: blur(20px)</span>
+          <span class="ltag">rgba(0,0,0,0.7) scrim</span>
+        </div>
+      </div>
+      <div class="layer-visual lv-overlay">
+        <div class="lv-label" style="color:rgba(255,255,255,0.3)">OVERLAY</div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:8px 10px">
+          <div style="font-size:9px;color:rgba(255,255,255,0.7);margin-bottom:4px">⌘K — Search or jump to...</div>
+          <div style="font-size:8px;color:rgba(255,255,255,0.3)">Create task · Open calendar · AI Manager</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout amber" style="margin-top:40px">
+    <span class="callout-icon">📐</span>
+    <div class="callout-body">
+      <strong>The UX principle behind the layers:</strong> Users should never consciously notice depth — they just feel that the right things are in the right place. The AI surface being visually distinct (blue tint) means users always know when they're interacting with intelligence vs. their own data. The overlay being obviously "above" everything means modals feel like real interruptions, not blended-in panels. Visual depth = cognitive clarity.
+    </div>
+  </div>
+
+  <h3>Module → Layer Mapping</h3>
+  <table class="tbl">
+    <thead><tr><th>Module</th><th>Primary Layer</th><th>Secondary Layer</th><th>Day-Phase Sensitivity</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard</td><td>Content (Bento grid)</td><td>Ambient (glow behind hero widget)</td><td>High — glows shift from blue (morning) to amber (evening)</td></tr>
+      <tr><td>Tasks</td><td>Content (list)</td><td>Content (card hover)</td><td>Medium — text warmth shifts in evening</td></tr>
+      <tr><td>Calendar</td><td>Content (grid)</td><td>Chrome (calendar list sidebar)</td><td>Low — calendar is functional, minimal day-phase shift</td></tr>
+      <tr><td>Focus Mode</td><td>Ambient (full takeover)</td><td>Overlay (timer card)</td><td>None — Focus locks to work phase</td></tr>
+      <tr><td>AI Manager Chat</td><td>AI Surface</td><td>Overlay (when full-screen)</td><td>Very high — switches from blue-indigo to amber-indigo in companion mode</td></tr>
+      <tr><td>Diary Editor</td><td>Content (editorial)</td><td>Ambient (soft warm glow)</td><td>Very high — warmest module at night</td></tr>
+      <tr><td>Goals</td><td>Content (cards)</td><td>AI Surface (velocity insight)</td><td>Medium</td></tr>
+      <tr><td>Analytics</td><td>Content (charts)</td><td>Ambient (chart background)</td><td>Low — data clarity over mood</td></tr>
+      <tr><td>Command Palette</td><td>Overlay (full)</td><td>Chrome (dims below)</td><td>Low — functional speed tool</td></tr>
+      <tr><td>Settings</td><td>Content</td><td>Chrome (left nav)</td><td>Low</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SYSTEM -->
+<div class="sec" id="system">
+  <div class="sec-label">04 — Design System</div>
+  <h2 class="sec-h2">THE SYSTEM.<br><span class="serif">Typography, color, motion.</span></h2>
+
+  <!-- TYPOGRAPHY -->
+  <h3>Typography — Three Voices</h3>
+  <p>Three typefaces, each with a specific role. Never mixed accidentally — each one carries a semantic meaning the user learns to read without realizing it.</p>
+
+  <div class="type-showcase">
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Display Voice</div>
+        <div style="font-size:13px;font-weight:600;color:var(--t1);margin:4px 0">Bebas Neue</div>
+        <div class="type-spec">ALL CAPS · tracking +1px<br>Headers, module names,<br>big numbers, section titles</div>
+      </div>
+      <div class="type-preview">
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:1px;color:var(--t1);line-height:1">COMMAND CENTER</span>
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Companion Voice</div>
+        <div style="font-size:13px;font-weight:600;color:var(--t1);margin:4px 0">Instrument Serif</div>
+        <div class="type-spec">Italic weight only<br>Diary entries, AI companion<br>messages, milestone celebrates</div>
+      </div>
+      <div class="type-preview">
+        <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:var(--t2);line-height:1.4">"You cleared everything today. That's actually rare."</span>
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Data Voice</div>
+        <div style="font-size:13px;font-weight:600;color:var(--t1);margin:4px 0">Geist Mono</div>
+        <div class="type-spec">300–500 weight<br>Timestamps, stats, labels,<br>code, metadata, tags</div>
+      </div>
+      <div class="type-preview">
+        <div style="font-family:'Geist Mono',monospace;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:11px;color:var(--t4);letter-spacing:1px;text-transform:uppercase">FOCUS SESSION · 47 MIN</span>
+          <span style="font-size:24px;font-weight:500;color:var(--green)">+47</span>
+          <span style="font-size:11px;color:var(--t3)">READINESS 72 · STREAK 14d</span>
+        </div>
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Body Voice</div>
+        <div style="font-size:13px;font-weight:600;color:var(--t1);margin:4px 0">Geist</div>
+        <div class="type-spec">300–600 weight<br>Task names, descriptions,<br>buttons, inputs, notes</div>
+      </div>
+      <div class="type-preview">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:15px;font-weight:500;color:var(--t1)">Finalize Q3 Financial Report</span>
+          <span style="font-size:12px;color:var(--t3)">Due today · Finance · Linked to Q3 Revenue goal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOR -->
+  <h3>Color Architecture — Three Registers</h3>
+  <p>Colors have roles, not decorations. Structural colors for backgrounds. Signal colors for status and interaction. Phase colors for the time-of-day system.</p>
+
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:#060709"></div></div>
+      <div class="color-info">
+        <div class="color-name">Void</div>
+        <div class="color-hex">#060709</div>
+        <div class="color-use">Ambient background</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:#0B0E13"></div></div>
+      <div class="color-info">
+        <div class="color-name">Smoke</div>
+        <div class="color-hex">#0B0E13</div>
+        <div class="color-use">Chrome / Sidebar</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:#161D28"></div></div>
+      <div class="color-info">
+        <div class="color-name">Slate</div>
+        <div class="color-hex">#161D28</div>
+        <div class="color-use">Cards / Content</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:#4F7EF7"></div></div>
+      <div class="color-info">
+        <div class="color-name">Signal Blue</div>
+        <div class="color-hex">#4F7EF7</div>
+        <div class="color-use">Primary action, AI, Work phase</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:#7C65F5"></div></div>
+      <div class="color-info">
+        <div class="color-name">Indigo</div>
+        <div class="color-hex">#7C65F5</div>
+        <div class="color-use">AI surface, companion layer</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:#27C990"></div></div>
+      <div class="color-info">
+        <div class="color-name">Confirm</div>
+        <div class="color-hex">#27C990</div>
+        <div class="color-use">Success, streak, complete</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:#F0A030"></div></div>
+      <div class="color-info">
+        <div class="color-name">Amber</div>
+        <div class="color-hex">#F0A030</div>
+        <div class="color-use">Evening phase, warning</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:#F06070"></div></div>
+      <div class="color-info">
+        <div class="color-name">Alert</div>
+        <div class="color-hex">#F06070</div>
+        <div class="color-use">Overdue, urgent, danger</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:linear-gradient(135deg, #F0A030, #D4773A)"></div></div>
+      <div class="color-info">
+        <div class="color-name">Ember</div>
+        <div class="color-hex">#F0A030 → #D4773A</div>
+        <div class="color-use">Night/wind-down phase</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch"><div class="color-swatch-inner" style="background:linear-gradient(135deg, rgba(79,126,247,0.3), rgba(124,101,245,0.3))"></div></div>
+      <div class="color-info">
+        <div class="color-name">Glow</div>
+        <div class="color-hex">rgba gradient</div>
+        <div class="color-use">Ambient radial glow (morning)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTION -->
+  <h3>Motion Principles — Four Rules</h3>
+  <p>Motion in Studious is never decorative. Every animation serves a function: focus attention, signal state change, or communicate intelligence. Four rules.</p>
+
+  <div class="motion-grid">
+    <div class="motion-card">
+      <div class="motion-demo">
+        <div class="motion-bar"></div>
+      </div>
+      <div class="motion-name">Ease Out Always</div>
+      <div class="motion-rule">Everything enters fast and settles slow. Never ease-in (that feels sluggish). cubic-bezier(0.0, 0.0, 0.2, 1) for most transitions. The UI feels responsive and confident.</div>
+      <div class="motion-spec">duration: 150–250ms · easing: ease-out</div>
+    </div>
+    <div class="motion-card">
+      <div class="motion-demo">
+        <div class="motion-pulse"></div>
+      </div>
+      <div class="motion-name">AI Breathing</div>
+      <div class="motion-rule">The AI surface has a gentle glow pulse — very slow (3s cycle), very subtle (5% opacity change). It signals life without demanding attention. Only active when AI is "listening" or in companion mode.</div>
+      <div class="motion-spec">duration: 3000ms · animation: pulse · opacity 0.08→0.14</div>
+    </div>
+    <div class="motion-card">
+      <div class="motion-demo">
+        <div class="motion-fade"></div>
+      </div>
+      <div class="motion-name">Staggered Reveals</div>
+      <div class="motion-rule">Page loads and module entries use staggered fade-up animations — each element enters 50ms after the previous. Creates a sense of the interface assembling itself. Used for task lists, cards, and bento widgets.</div>
+      <div class="motion-spec">stagger: 50ms · translateY: 8px→0 · opacity: 0→1</div>
+    </div>
+    <div class="motion-card">
+      <div class="motion-demo">
+        <div class="motion-shift"></div>
+      </div>
+      <div class="motion-name">Phase Transition</div>
+      <div class="motion-rule">The day-phase color shift happens over 20 minutes — computed via CSS custom property interpolation on a timer. Imperceptible in real time. Users notice it only in retrospect. The single most distinctive UX detail.</div>
+      <div class="motion-spec">duration: 20min · CSS vars lerp · background + accent only</div>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <h3>Component Samples</h3>
+
+  <div class="component-grid">
+    <div class="comp-card">
+      <div class="comp-title">Buttons</div>
+      <div class="sample-btn-row">
+        <button class="sbtn sbtn-primary">Create Task</button>
+        <button class="sbtn sbtn-ghost">Cancel</button>
+        <button class="sbtn sbtn-danger">Delete</button>
+      </div>
+      <div style="height:12px"></div>
+      <div class="sample-btn-row">
+        <button class="sbtn" style="background:rgba(39,201,144,0.12);color:var(--green);border:1px solid rgba(39,201,144,0.2)">✓ Done</button>
+        <button class="sbtn" style="background:var(--s3);color:var(--t2);border:1px solid var(--b1)">⌘K</button>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-title">Inputs</div>
+      <input class="sample-input" type="text" placeholder="Add task... (try 'call Sarah tomorrow 3pm')">
+      <input class="sample-input" type="text" placeholder="Search everything...">
+    </div>
+    <div class="comp-card">
+      <div class="comp-title">Status Badges</div>
+      <div>
+        <span class="sample-badge sb-blue">Work</span>
+        <span class="sample-badge sb-green">✓ Done</span>
+        <span class="sample-badge sb-amber">High</span>
+        <span class="sample-badge sb-rose">Overdue</span>
+        <span class="sample-badge" style="background:rgba(124,101,245,0.12);color:var(--indigo);border:1px solid rgba(124,101,245,0.2)">AI</span>
+        <span class="sample-badge" style="background:var(--s3);color:var(--t3);border:1px solid var(--b1)">Someday</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-title">Task Card</div>
+      <div class="sample-card">
+        <div class="sc-top">
+          <div class="sc-t">Finalize Q3 Financial Report</div>
+          <span class="sc-b">HIGH</span>
+        </div>
+        <div class="sc-d">Finance · Due today · 2h estimated</div>
+      </div>
+      <div class="sample-card" style="opacity:0.5">
+        <div class="sc-top">
+          <div class="sc-t" style="text-decoration:line-through;color:var(--t3)">Email design assets</div>
+          <span class="sc-b" style="background:rgba(39,201,144,0.1);color:var(--green)">DONE</span>
+        </div>
+        <div class="sc-d">Design · Completed 10:42 AM</div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-title">AI Message</div>
+      <div style="background:rgba(79,126,247,0.08);border:1px solid rgba(79,126,247,0.18);border-radius:8px;padding:14px">
+        <div style="font-size:10px;color:var(--blue2);font-family:'Geist Mono',monospace;margin-bottom:8px;letter-spacing:0.5px">STUDIOUS AI · 10:43 AM</div>
+        <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:13px;color:var(--t2);line-height:1.7">"You have a conflict at 2pm. The client sync runs into your design review. Want me to move the review to tomorrow morning?"</div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="sbtn sbtn-primary" style="font-size:11px;padding:5px 12px">Yes, move it</button>
+          <button class="sbtn sbtn-ghost" style="font-size:11px;padding:5px 12px">Keep both</button>
+        </div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-title">Readiness Score</div>
+      <div style="background:var(--s2);border:1px solid var(--b1);border-radius:8px;padding:16px;display:flex;align-items:center;gap:16px">
+        <div style="text-align:center">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;color:var(--green)">72</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:9px;color:var(--t4);letter-spacing:1px">READINESS</div>
+        </div>
+        <div style="flex:1">
+          <div style="height:3px;background:var(--b1);border-radius:2px;margin-bottom:6px">
+            <div style="height:100%;width:72%;background:var(--green);border-radius:2px"></div>
+          </div>
+          <div style="font-size:11px;color:var(--t2)">Solid. Stay consistent.</div>
+          <div style="font-size:10px;color:var(--t4);font-family:'Geist Mono',monospace;margin-top:4px">sleep 7.5h · mood 7 · habits 4/5</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPACING -->
+  <h3>Spacing Grid — 4px Base</h3>
+  <p>Everything is a multiple of 4px. Not 8px — 4px gives more granularity for dense productivity UIs without losing rhythm. Key spacings: 4 (tight), 8 (element gap), 12 (inner card), 16 (card gap), 24 (section gap), 32 (module gap), 48 (section padding), 64 (page padding).</p>
+</div>
+
+<!-- STITCH BRIEF -->
+<div class="sec" id="stitch">
+  <div class="sec-label">05 — Google Stitch Prompts</div>
+  <h2 class="sec-h2">THE BRIEF.<br><span class="serif">How to prompt Stitch perfectly.</span></h2>
+  <p class="sec-desc">These prompts are engineered to produce non-generic output from Stitch. Each one front-loads the visual system, then specifies the module-level details. Use this exact format.</p>
+
+  <div class="callout green">
+    <span class="callout-icon">💡</span>
+    <div class="callout-body">
+      <strong>Stitch prompt formula:</strong> Always open with the global design system (dark layered depth, typography trio, color palette), then specify the module, then list every specific component that should appear, then add 2–3 UX behaviors. This forces Stitch to anchor on your system rather than a generic template.
+    </div>
+  </div>
+
+  <div class="brief-grid">
+
+    <div class="brief-card">
+      <div class="brief-module">Dashboard</div>
+      <div class="brief-tag">LAYER: CONTENT + AMBIENT · MODE: WORK</div>
+      <div class="brief-prompt"><span class="kw">Design system:</span> <span class="val">Dark layered depth UI. Background #060709 with subtle blue radial glow top-center. Cards on #161D28. Bebas Neue for headers, Geist Mono for data, Geist for body. Primary accent #4F7EF7.</span>
+
+<span class="kw">Module:</span> <span class="val">Command Center Dashboard. Bento grid layout. Asymmetric tiles of varying sizes.</span>
+
+<span class="kw">Components:</span>
+- Top-left large tile: "Good morning, Devang" + today's date in Bebas Neue + readiness score circle (72, green)
+- Top-right tall tile: Today's calendar agenda (3 events, timeline format, joining link chips)
+- Mid-left: Active tasks list (5 items, priority colored dots, drag handle icons, energy level tags)
+- Mid-center: Goal progress cards (2 goals, progress bars, % and domain label)
+- Mid-right: Habit completion rings (5 habits, circular progress, streak counter below each)
+- Bottom strip: Quick capture input bar spanning full width, AI shortcut button right side
+
+<span class="kw">UX details:</span> <span class="val">Cards have subtle hover state (1px border brightens). No scrollbars visible. Sidebar nav on left: icons + labels, active state has blue left border. Top bar minimal: logo left, notifications + avatar right.</span></div>
+    </div>
+
+    <div class="brief-card">
+      <div class="brief-module">AI Manager</div>
+      <div class="brief-tag">LAYER: AI SURFACE · MODE: COMPANION (evening)</div>
+      <div class="brief-prompt"><span class="kw">Design system:</span> <span class="val">Dark layered depth UI. This module specifically: background rgba(79,126,247,0.06) tint over #08090C. Blue-indigo glow. Bebas Neue for section headers, Instrument Serif italic for AI messages, Geist for user messages.</span>
+
+<span class="kw">Module:</span> <span class="val">AI Manager full-screen workspace. Split layout.</span>
+
+<span class="kw">Components:</span>
+- Left panel (260px): Conversation history list, "New Chat" button top, user avatar + plan badge bottom
+- Main area: Chat thread. User bubbles right-aligned (#161D28, no tint). AI bubbles left-aligned (blue-tinted card, Instrument Serif italic text, timestamp in Geist Mono)
+- AI message anatomy: small "◆ STUDIOUS AI" label above in Geist Mono, then italic response, then action buttons (confirm/dismiss) if needed
+- Tool execution indicator: "check_circle exec: reschedule_event()" in small Geist Mono between messages
+- Bottom input: large input bar, mic icon left, send arrow right, subtle "AI can make mistakes" disclaimer below
+- Top bar of main area: conversation title, history icon, share icon, mode badge (COMPANION / MANAGER)
+
+<span class="kw">UX details:</span> <span class="val">Breathing glow animation on left edge of AI bubbles (3s pulse, very subtle). Typing indicator: three dots with staggered bounce. Warm amber tint on backgrounds since this is evening companion mode.</span></div>
+    </div>
+
+    <div class="brief-card">
+      <div class="brief-module">Tasks</div>
+      <div class="brief-tag">LAYER: CONTENT · MODE: WORK</div>
+      <div class="brief-prompt"><span class="kw">Design system:</span> <span class="val">Dark layered depth. Background #060709. Sidebar #0B0E13. Content area #10151C. Task cards #161D28. Font: Bebas Neue headers, Geist body/labels, Geist Mono for timestamps and metadata.</span>
+
+<span class="kw">Module:</span> <span class="val">Master Tasks view. Three-column layout: left sidebar (areas), center (task list), right (task detail panel, collapsible).</span>
+
+<span class="kw">Components:</span>
+- Left sidebar: area selector (Today / Upcoming / Someday / Anytime / Projects), task count badge per area, + New Project button
+- Center: section headers in Bebas Neue ("TODAY · 5 TASKS"), task rows with: drag handle, checkbox, title, priority dot (red/amber/blue/none), energy chip, due date, assignee avatar
+- Task row hover: reveals quick actions (edit, schedule, assign, more)
+- Group dividers: "HIGH PRIORITY · 3", "MEDIUM · 5" with expand/collapse
+- Bottom of center: "Add task..." inline input, NL parsing hint below
+- Right panel (when task selected): full detail — title (editable), description, subtasks list, tags, linked goal chip, time estimate, focus session log
+
+<span class="kw">UX details:</span> <span class="val">Completed tasks get strikethrough + 40% opacity immediately on check. Priority dots are small colored circles (4px). Drag handles show on hover only. Energy level shown as bolt icon (high) or leaf icon (low).</span></div>
+    </div>
+
+    <div class="brief-card">
+      <div class="brief-module">Focus Mode</div>
+      <div class="brief-tag">LAYER: AMBIENT TAKEOVER · LOCKED WORK PHASE</div>
+      <div class="brief-prompt"><span class="kw">Design system:</span> <span class="val">Full-screen takeover. Near-black background #060709, subtle blue vignette at edges. Minimal chrome — only essential elements visible. Bebas Neue for timer, Geist for task, Instrument Serif italic for motivational quote.</span>
+
+<span class="kw">Module:</span> <span class="val">Deep Focus Mode. Centered layout, everything else hidden.</span>
+
+<span class="kw">Components:</span>
+- Center stage: large circular progress ring (220px diameter, blue stroke, animated), inside: time remaining in Bebas Neue 72px
+- Below ring: current task title in Geist 18px semibold, goal name below in Geist Mono 11px gray
+- Goal progress bar: slim horizontal, below task name, green fill, "65% toward Dissertation" label
+- Session controls: pause, skip, end — minimal icon buttons, low opacity until hover
+- Left side (subtle): task checklist for this session, items can be checked off
+- Top left: small "← Exit Focus" ghost button
+- Background: extremely subtle floating particles or noise texture (CSS only)
+- Quote strip: bottom center, Instrument Serif italic, very low opacity (20%)
+
+<span class="kw">UX details:</span> <span class="val">When timer ends: ring pulses green 3 times, subtle animation. Everything except the ring and task name should be near-invisible until hovered. The goal is cognitive isolation — one task, one timer, nothing else.</span></div>
+    </div>
+
+    <div class="brief-card">
+      <div class="brief-module">Diary Editor</div>
+      <div class="brief-tag">LAYER: CONTENT + AMBIENT · MODE: EVENING/NIGHT</div>
+      <div class="brief-prompt"><span class="kw">Design system:</span> <span class="val">Warm variant of layered depth. Background #090706 with very soft amber radial glow. Instrument Serif as primary font for entry content. Geist Mono for dates and metadata. This module should feel like writing by lamplight.</span>
+
+<span class="kw">Module:</span> <span class="val">Distraction-free diary editor. Left: entry history timeline. Center: editor canvas. Right: optional AI synthesis panel.</span>
+
+<span class="kw">Components:</span>
+- Left timeline: date-grouped entries, each showing date (Bebas Neue small), first line of entry (Instrument Serif), word count. "On This Day" section at top with past entries highlighted in amber.
+- Center editor: date heading in Bebas Neue large, Instrument Serif 18px for entry text, comfortable line-height (1.85), cursor warm amber color
+- Toolbar (minimal, top): bold/italic/list, voice record button (mic icon, red when recording), mood selector (emoji row), tag input
+- Voice recording indicator: small waveform animation when active, timer, pause/stop controls
+- Right AI panel (toggle): "AI is reading this entry" subtle label, extracted memories chips below, suggested tasks from entry content
+- Bottom bar: word count, auto-save status ("Saved 2s ago"), distraction-free toggle button
+
+<span class="kw">UX details:</span> <span class="val">Typing area has no visible border — just text on slightly elevated background. Max width 680px centered for comfortable reading line length. All chrome fades to near-invisible when typing (focus mode behavior).</span></div>
+    </div>
+
+    <div class="brief-card">
+      <div class="brief-module">Analytics</div>
+      <div class="brief-tag">LAYER: CONTENT · ALL PHASES</div>
+      <div class="brief-prompt"><span class="kw">Design system:</span> <span class="val">Dark layered depth. Chart backgrounds transparent over #10151C. Chart lines use signal blue, green, amber — never red unless alert. Bebas Neue for big numbers and chart labels, Geist Mono for axis and data labels, Geist for descriptions.</span>
+
+<span class="kw">Module:</span> <span class="val">Life Analytics Dashboard. Scrollable, section-based layout.</span>
+
+<span class="kw">Components:</span>
+- Hero row: 4 stat tiles in Bento style. "47h focus this month", "82% habit rate", "3 goals on track", "Readiness avg 68". Each in its own card with trend arrow and sparkline.
+- Life Balance Radar: spider/radar chart across 6 domains (Work/Health/Finance/Learning/Personal/Relationships). Filled polygon in blue, reference polygon in gray. Domain labels in Bebas Neue around perimeter.
+- Focus time chart: area chart, 30-day view, blue fill with gradient fade, Geist Mono x-axis dates
+- Habit heatmap: GitHub-style contribution calendar, green intensity = completion rate, 12 weeks visible
+- Personal Records section: Strava-style trophy row — "Longest streak: 21 days", "Best focus week: 18h", "Fastest goal: 6 days early"
+- AI Insight cards: 3 cards in a row, Instrument Serif italic insight text, supporting data in Geist Mono below
+
+<span class="kw">UX details:</span> <span class="val">Charts animate on scroll-into-view (draw-in animation). Numbers count up on page load. Insight cards have subtle left border accent in the insight's domain color. Personal Records have a tiny trophy icon (amber) and subtle glow on hover.</span></div>
+    </div>
+
+  </div>
+
+  <div class="callout blue" style="margin-top: 40px;">
+    <span class="callout-icon">🎓</span>
+    <div class="callout-body">
+      <strong>For your UX presentation:</strong> The academic framing is <strong>"Adaptive Ambient Interface Design"</strong> — a system where UI aesthetic, tone, and information hierarchy respond to temporal context and user physiological state. The five-layer depth system demonstrates <em>spatial hierarchy theory</em> (Norman's seven stages of action, Fitts's Law applied to touch targets). The day-phase color transition demonstrates <em>ambient information display</em> (Weiser & Brown 1997). The AI tone calibration demonstrates <em>affective computing</em> (Picard 1997). These are all citation-worthy UX principles that your project implements, not just stylistic choices.
+    </div>
+  </div>
+
+  <div style="margin-top: 64px; padding: 48px; background: var(--s1); border: 1px solid var(--b1); border-radius: 12px; position: relative; overflow: hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent)"></div>
+    <div style="position:absolute;top:-100px;right:-100px;width:300px;height:300px;background:radial-gradient(circle,rgba(79,126,247,0.05),transparent 70%)"></div>
+    <div style="font-family:'Geist Mono',monospace;font-size:10px;color:var(--t4);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">Design Philosophy</div>
+    <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;color:var(--t2);line-height:1.5;max-width:600px;margin-bottom:16px">"The best interface is one that changes before you notice you needed it to."</div>
+    <div style="font-family:'Geist Mono',monospace;font-size:10px;color:var(--t4)">Studious UI/UX Research · March 2026</div>
+  </div>
+</div>
+
+</body>
+</html>
