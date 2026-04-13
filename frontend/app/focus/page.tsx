@@ -1,6 +1,8 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+
 const MODES = [
   { key: 'pomodoro', label: 'Pomodoro', mins: 25 },
   { key: 'deep', label: 'Deep Work', mins: 50 },
@@ -60,10 +62,15 @@ export default function FocusPage() {
     const loadTasks = async () => {
       try {
         setTasksLoading(true)
-        const response = await fetch('http://localhost:8000/api/tasks')
+        const response = await fetch(`${API_BASE}/api/tasks`)
+        if (!response.ok) {
+          setTasks([])
+          return
+        }
         const data = await response.json()
         // Filter to incomplete tasks only
-        const activeTasks = data.filter((t: any) => !t.completed && !t.deleted_at)
+        const rows = Array.isArray(data) ? data : []
+        const activeTasks = rows.filter((t: any) => !t.completed && !t.deleted_at)
         setTasks(activeTasks)
         // Reset task index if out of bounds
         if (activeTasks.length > 0 && taskIdx >= activeTasks.length) {
@@ -98,7 +105,7 @@ export default function FocusPage() {
     if (!task) return
 
     try {
-      await fetch('http://localhost:8000/api/focus/sessions', {
+      await fetch(`${API_BASE}/api/focus/sessions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

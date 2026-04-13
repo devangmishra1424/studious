@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react'
 import Sidebar from '@/components/Sidebar'
 import { useSidebar } from '@/lib/sidebar-context'
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+
 // State-based data - will be populated by render
 let HEAT: number[] = []
 let FOCUS_90: number[] = []
@@ -422,19 +424,24 @@ export default function AnalyticsPage() {
   useEffect(() => {
     const loadAnalytics = async () => {
       try {
-        const [habitsRes, focusRes, goalsRes, tasksRes, diaryRes] = await Promise.all([
-          fetch('http://localhost:8000/api/habits'),
-          fetch('http://localhost:8000/api/focus/sessions'),
-          fetch('http://localhost:8000/api/goals'),
-          fetch('http://localhost:8000/api/tasks'),
-          fetch('http://localhost:8000/api/diary')
+        const safeFetchJson = async (path: string) => {
+          try {
+            const response = await fetch(`${API_BASE}${path}`)
+            if (!response.ok) return []
+            const data = await response.json()
+            return Array.isArray(data) ? data : []
+          } catch {
+            return []
+          }
+        }
+
+        const [habits, focusSessions, goals, tasks, entries] = await Promise.all([
+          safeFetchJson('/api/habits'),
+          safeFetchJson('/api/focus/sessions'),
+          safeFetchJson('/api/goals'),
+          safeFetchJson('/api/tasks'),
+          safeFetchJson('/api/diary')
         ])
-        
-        const habits = await habitsRes.json()
-        const focusSessions = await focusRes.json()
-        const goals = await goalsRes.json()
-        const tasks = await tasksRes.json()
-        const entries = await diaryRes.json()
 
         const days = timeRange === 'week' ? 7 : timeRange === 'month' ? 30 : timeRange === 'quarter' ? 90 : 365
 
